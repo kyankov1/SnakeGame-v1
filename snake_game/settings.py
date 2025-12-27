@@ -1,0 +1,23 @@
+import pygame
+
+WIDTH, HEIGHT = 720, 720
+APP_WIDTH, APP_HEIGHT = WIDTH,HEIGHT+30
+STEP = 20
+FPS = 5
+FPS_CAP = 12
+
+# Цветове
+GREEN = (0, 200, 0)
+MAP_COLOR = (50, 50, 50)
+SNAKE_COLOR = (255, 0, 0)
+BACKGROUND_COLOR = (0, 0, 0)
+APPLE_COLOR = (255, 165, 0)
+
+# Посоки и обратни посоки
+DEFAULT_FACING = "EAST"
+OPPOSITE = {
+    "NORTH": "SOUTH",
+    "SOUTH": "NORTH",
+    "EAST": "WEST",
+    "WEST": "EAST"
+}
