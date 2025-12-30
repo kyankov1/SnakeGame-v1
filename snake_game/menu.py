@@ -1,10 +1,12 @@
 import pygame
-from snake_game.settings import APP_WIDTH, APP_HEIGHT, BACKGROUND_COLOR
+from snake_game.settings import BACKGROUND_COLOR
 from snake_game.highscore import load_highscore
 
 def start_menu(WIN):
-    font = pygame.font.SysFont(None, 48)
-    small = pygame.font.SysFont(None, 28)
+    APP_WIDTH, APP_HEIGHT = WIN.get_size()
+    from main import FONT_DIR
+    font = pygame.font.Font(FONT_DIR, 72)
+    small = pygame.font.Font(FONT_DIR, 28)
 
     name = ""
     run = True
