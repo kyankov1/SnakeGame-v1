@@ -12,7 +12,7 @@ BONUS_COLORS = {
 
 
 
-def generate_apple_rect(snake, map, bonus): #Генериране на ябълка
+def generate_apple_rect(snake, map, bonus) -> pygame.Rect: #Генериране на ябълка
     while True:
         x = random.randrange(0, WIDTH, STEP)
         y = random.randrange(0, HEIGHT, STEP)
@@ -24,22 +24,22 @@ def generate_apple_rect(snake, map, bonus): #Генериране на ябъл�
         elif rect.collidelist(snake.rect) == -1 and bonus.rect and not rect.colliderect(bonus.rect):
             return rect
 class Apple:
-    def __init__(self, assets):
+    def __init__(self, assets) -> None:
         self.rect = None #Самата ябълка
         self.assets = assets #Изображение
         self.grid_X = -10 #Начални стоийности
         self.grid_Y = -10
     
-    def generate(self, snake, map, bonus): #Генериране
+    def generate(self, snake, map, bonus) -> None: #Генериране
         self.rect = generate_apple_rect(snake, map, bonus)
         self.grid_X = self.rect.centerx // STEP
         self.grid_Y = self.rect.centery // STEP
 
-    def draw(self, SURFACE): #Изобразяване
+    def draw(self, SURFACE) -> None: #Изобразяване
         if self.rect:
             SURFACE.blit(self.assets["APPLE_IMG"], self.rect)
 
-def generate_bonus_rect(snake, map, apple): #Генериране на бонус
+def generate_bonus_rect(snake, map, apple) -> pygame.Rect: #Генериране на бонус
     while True:
             x = random.randrange(0, WIDTH, STEP)
             y = random.randrange(0, HEIGHT, STEP)
@@ -50,7 +50,7 @@ def generate_bonus_rect(snake, map, apple): #Генериране на бону�
                 return rect
             
 class Bonus:
-    def __init__(self, assets):
+    def __init__(self, assets) -> None:
         self.name = None #Име
         self.rect = None #Самият бонус
         self.assets = assets #Изображения
@@ -66,7 +66,7 @@ class Bonus:
         self.effect_start = 0 #Кога е взет
         self.effect_duration = 0 #Кога ще спре
         
-    def generate(self, snake, map, apple, duration_ms=5000): #Генериране
+    def generate(self, snake, map, apple, duration_ms = 5000) -> None: #Генериране
         if self.active:
             return
         self.assets["BONUS_SHOW_SOUND"].play()
@@ -79,7 +79,7 @@ class Bonus:
         self.duration_ms = duration_ms
         self.active = True
 
-    def activate(self, game, effect_duration = 7000): #Активирай бонуса
+    def activate(self, game, effect_duration = 7000) -> None: #Активирай бонуса
         self.active = False
         self.rect = None #Няма бонус на картата
         self.grid_X = -10
@@ -107,7 +107,7 @@ class Bonus:
                 game.score += 5
                 game.speed = min(FPS_CAP, game.speed + 20)
 
-    def deactivate(self, game): #Деактивирай
+    def deactivate(self, game) -> None: #Деактивирай
         self.effect_active = False
         
         if self.name == "ghost":
@@ -119,7 +119,7 @@ class Bonus:
             if game.speed > FPS_LOW:
                 game.speed = max(FPS_LOW, game.speed - 20)
 
-    def update(self, game): #Обновяване на параметрите при всеки тик
+    def update(self, game) -> None: #Обновяване на параметрите при всеки тик
         now = pygame.time.get_ticks()
         if game.paused or game.game_over:
             return
@@ -138,7 +138,7 @@ class Bonus:
             self.deactivate(game)
             
 
-    def draw(self, SURFACE): #Изобразяване на бонуса
+    def draw(self, SURFACE) -> None: #Изобразяване на бонуса
         if self.active and self.rect:
             if self.name == "ghost":
                 SURFACE.blit(self.assets["GHOST_IMG"], self.rect)
@@ -149,7 +149,7 @@ class Bonus:
             if self.name == "speedup":
                 SURFACE.blit(self.assets["SPEED_IMG"], self.rect)
 
-    def draw_effect_ui(self, game, x, y, width=140, height=14): #Изобразяване на progress bar-a за бонуса
+    def draw_effect_ui(self, game, x, y, width = 140, height = 14) -> None: #Изобразяване на progress bar-a за бонуса
         if not self.effect_active:
             return
 

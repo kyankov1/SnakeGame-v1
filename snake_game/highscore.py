@@ -6,7 +6,7 @@ HIGHSCORE_FILE = os.path.join(BASE_DIR, "highscores.txt")
 MAX_SCORES = 10
 
 
-def load_highscores(): #Отваря файла и извлича записаните рекорди
+def load_highscores() -> list[tuple[str, int]]: #Отваря файла и извлича записаните рекорди
     scores = []
 
     if not os.path.exists(HIGHSCORE_FILE):
@@ -23,7 +23,7 @@ def load_highscores(): #Отваря файла и извлича записан
     return scores
 
 
-def save_highscore(name, score):
+def save_highscore(name, score) -> None:
     scores = load_highscores()
 
     #Добавяме новия резултат
@@ -42,6 +42,6 @@ def save_highscore(name, score):
             f.write(f"{name},{score}\n")
 
 
-def get_best_score(): #Взима само най-добрият резултат
+def get_best_score() -> tuple[str, int]: #Взима само най-добрият резултат
     scores = load_highscores()
     return scores[0] if scores else ("---", 0)

@@ -1,64 +1,56 @@
 import pygame
 import pytest
-from collections import deque
 from snake_game.game import Game
-from snake_game.snake import Snake
-from snake_game.fruits import Apple, Bonus
-from snake_game.map import Map
+
 
 pygame.init()
 
-# Dummy assets с работещи функции за .play()
-class DummySound:
-    def play(self):
+class DummySound: #Заради play функцията
+    def play(self) -> None:
         pass
-class DummyFont:
-    def render(self, text, antialias, color):
-        return pygame.Surface((10, 10))
     
-class DummyAssets(dict):
-    def __init__(self):
-        super().__init__()
-        self["DIR_SOUND"] = DummySound()
-        self["DEAD_SOUND"] = DummySound()
-        self["EAT_SOUND"] = DummySound()
-        self["BONUS_SHOW_SOUND"] = DummySound()
-        self["BONUS_HIDE_SOUND"] = DummySound()
-        self["GHOST_SOUND"] = DummySound()
-        self["SHRINK_SOUND"] = DummySound()
-        self["SLOW_SOUND"] = DummySound()
-        self["SPEED_SOUND"] = DummySound()
-        # Dummy images – Pygame surface вместо None
-        self["HEAD_IMG"] = pygame.Surface((10, 10))
-        self["DEAD_IMG"] = pygame.Surface((10, 10))
-        self["OPEN_IMG"] = pygame.Surface((10, 10))
-        self["TONGUE_IMG"] = pygame.Surface((5, 5))
-        self["APPLE_IMG"] = pygame.Surface((10, 10))
-        self["GHOST_IMG"] = pygame.Surface((10, 10))
-        self["SHRINK_IMG"] = pygame.Surface((10, 10))
-        self["SLOW_IMG"] = pygame.Surface((10, 10))
-        self["SPEED_IMG"] = pygame.Surface((10, 10))
 
-        self["FONT_DIR"] = None
+def make_assets() -> dict[str, DummySound | None]:
+    return{
+        "DIR_SOUND": DummySound(),
+        "DEAD_SOUND": DummySound(),
+        "EAT_SOUND": DummySound(),
+        "BONUS_SHOW_SOUND": DummySound(),
+        "BONUS_HIDE_SOUND": DummySound(),
+        "GHOST_SOUND": DummySound(),
+        "SHRINK_SOUND": DummySound(),
+        "SLOW_SOUND": DummySound(),
+        "SPEED_SOUND": DummySound(),
 
-@pytest.fixture
-def game_fixture():
+        "HEAD_IMG": None,
+        "DEAD_IMG": None,
+        "OPEN_IMG": None,
+        "TONGUE_IMG": None,
+        "APPLE_IMG": None,
+        "GHOST_IMG": None,
+        "SHRINK_IMG": None,
+        "SLOW_IMG": None,
+        "SPEED_IMG": None,
+
+        "FONT_DIR": None
+    }
+assets = make_assets()
+
+def create_game() -> Game:
     pygame.init()
     window = pygame.display.set_mode((800, 600))
     surface = pygame.Surface((800, 600))
-    assets = DummyAssets()
     game = Game(window, surface, assets)
     return game
-def test_handle_event_pause_and_restart(game_fixture):
-    game = game_fixture
 
-    # ESC -> пауза
+def test_handle_event_pause_and_restart() -> None:
+    game = create_game()
+
     esc_event = pygame.event.Event(pygame.KEYDOWN, {"key": pygame.K_ESCAPE})
     pygame.event.post(esc_event)
     game.handle_event()
     assert game.paused is True
 
-    # ESC -> отпуска паузата
     pygame.event.post(esc_event)
     game.handle_event()
     assert game.paused is False

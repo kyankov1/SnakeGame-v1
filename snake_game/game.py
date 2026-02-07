@@ -11,11 +11,11 @@ from snake_game.highscore import save_highscore
 from snake_game.utils import draw_out_of_focus, draw_pause_menu, draw_game_over_menu, draw_win_menu, draw_score, draw_speed
 
 
-def close_window():
+def close_window() -> None:
     pygame.quit()
 
 class Game:
-    def __init__(self, window, surface, assets):
+    def __init__(self, window, surface, assets) -> None:
         self.window = window #Целият прозорец
         self.surface = surface #Самата игра
         self.assets = assets #Изображения и аудио
@@ -41,7 +41,7 @@ class Game:
         self.won = False
 
 
-    def draw(self):
+    def draw(self) -> None:
 
         #Рисуване на самата игра
         self.surface.fill(BACKGROUND_COLOR)
@@ -84,7 +84,7 @@ class Game:
         self.bonus.draw_effect_ui(self, x=window_w // 2 - 70, y = 20)
 
         pygame.display.update()
-    def handle_event(self): #Обработва входна операция
+    def handle_event(self) -> None: #Обработва входна операция
         for event in pygame.event.get():
             if event.type == pygame.QUIT: #Затваряне
                 pygame.quit()
@@ -115,7 +115,7 @@ class Game:
                     self.snake.enqueue_direction(event)
 
 
-    def run_tick(self, player_name): #Изпълняване на итерация
+    def run_tick(self, player_name) -> None: #Изпълняване на итерация
         if self.paused: #Отброяване на времето в пауза ако сме в пауза
             now = pygame.time.get_ticks()
             self.pause_duration = now - self.pause_start
@@ -153,7 +153,7 @@ class Game:
     
         self.draw() #Изобразява се всичко на екрана
 
-    def play(self, player_name): #Кара да върви играта
+    def play(self, player_name) -> None: #Кара да върви играта
         clock = pygame.time.Clock()
         self.run = True
         while self.run:

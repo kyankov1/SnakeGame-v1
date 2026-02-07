@@ -14,7 +14,7 @@ GAME_SURFACE = pygame.Surface((WIDTH, HEIGHT))
 
 ASSETS = load_assets()
 
-def main():
+def main() -> None:
     #ASSETS["BACK_SOUND"].play()
     player_name = start_menu(WIN, ASSETS)
     game = Game(WIN, GAME_SURFACE, ASSETS)

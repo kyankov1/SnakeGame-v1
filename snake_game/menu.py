@@ -2,7 +2,7 @@ import pygame
 from snake_game.settings import BACKGROUND_COLOR
 from snake_game.highscore import load_highscores, get_best_score
 
-def start_menu(WIN, assets):    #Начално меню
+def start_menu(WIN, assets) -> str | None:    #Начално меню
     APP_WIDTH, APP_HEIGHT = WIN.get_size()
     font = pygame.font.Font(assets["FONT_DIR"], 72)
     small = pygame.font.Font(assets["FONT_DIR"], 28)

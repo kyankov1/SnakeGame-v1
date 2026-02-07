@@ -4,7 +4,7 @@ from collections import deque
 from snake_game.settings import WIDTH, HEIGHT, APP_WIDTH, APP_HEIGHT, STEP, SPEED_PX, FPS, FPS_CAP, SNAKE_SIZE, SNAKE_COLOR, SNAKE_COLOR2, OPPOSITE, DEFAULT_FACING
 
 class Snake:
-    def __init__(self, assets, snake_size = SNAKE_SIZE, speed_px = SPEED_PX, speed = FPS, color1 = SNAKE_COLOR, color2 = SNAKE_COLOR2, facing = DEFAULT_FACING):
+    def __init__(self, assets, snake_size = SNAKE_SIZE, speed_px = SPEED_PX, speed = FPS, color1 = SNAKE_COLOR, color2 = SNAKE_COLOR2, facing = DEFAULT_FACING) -> None:
         start_X = APP_WIDTH // 2 #Стартова позиция в пиксели
         start_Y = APP_HEIGHT // 2
         self.speed_px = speed_px #Колко пиксела се отмества змията при една итерация
@@ -30,7 +30,7 @@ class Snake:
 
         self.assets = assets #Звуци и изображения
     
-    def enqueue_direction(self, event): #Добавяне на посока в опашката
+    def enqueue_direction(self, event) -> None: #Добавяне на посока в опашката
         if event.type != pygame.KEYDOWN:
             return
 
@@ -50,7 +50,7 @@ class Snake:
 
         self.direction_queue.append(new)
 
-    def apply_next_direction(self): #Прилагане на следващата посока
+    def apply_next_direction(self) -> None: #Прилагане на следващата посока
         if not self.direction_queue:
             return
         if self.pixel_X % STEP == 0 and self.pixel_Y % STEP == 0: #Спазва се grid-a
@@ -60,7 +60,7 @@ class Snake:
             
                 self.assets["DIR_SOUND"].play()
 
-    def get_new_head(self): #Създаване на нова глава при нова итерация
+    def get_new_head(self) -> pygame.Rect: #Създаване на нова глава при нова итерация
         x, y = self.pixel_X, self.pixel_Y
         if self.facing == "NORTH":
             y -= self.speed_px
@@ -72,7 +72,7 @@ class Snake:
             x += self.speed_px
         return pygame.Rect(x, y, STEP, STEP)
     
-    def add_new_head(self, new_head): #Добавяне на новата глава към тялото
+    def add_new_head(self, new_head) -> None: #Добавяне на новата глава към тялото
         self.rect.appendleft(new_head)
         self.head = new_head
         self.pixel_X = new_head.x
@@ -80,7 +80,7 @@ class Snake:
         self.grid_X = new_head.centerx // STEP
         self.grid_Y = new_head.centery // STEP
 
-    def check_wall_collision(self, new_head, map): #Помощна функция за колизия свързана с map-a
+    def check_wall_collision(self, new_head, map) -> bool: #Помощна функция за колизия свързана с map-a
         topleft_x, topleft_y = new_head.topleft
         bottomright_x, bottomright_y = new_head.bottomright
 
@@ -95,7 +95,7 @@ class Snake:
             return True
         return False
         
-    def move_snake(self, map): #Преместване на змията и проверки за всякакви колизии
+    def move_snake(self, map) -> bool: #Преместване на змията и проверки за всякакви колизии
         new_head = self.get_new_head()
         #Ако излезне от мап-а, излиза от другия край
         if new_head.x < 0:
@@ -132,7 +132,7 @@ class Snake:
         
         return True
 
-    def remove_tail(self, num_of_segments): #Функция за отрязване на опашката при взет бонус
+    def remove_tail(self, num_of_segments) -> None: #Функция за отрязване на опашката при взет бонус
         MIN_SEGMENTS = 3
 
         segments_to_remove = min(num_of_segments, self.segments - MIN_SEGMENTS)
@@ -145,7 +145,7 @@ class Snake:
 
         self.segments -= segments_to_remove
 
-    def eat_apple(self, game): #Промяна на параметри при изяждане на ябълка
+    def eat_apple(self, game) -> None: #Промяна на параметри при изяждане на ябълка
         self.assets["EAT_SOUND"].play()
         self.segments += 1
         self.cycles_to_enlarge = STEP//self.speed_px
@@ -154,7 +154,7 @@ class Snake:
         if game.speed < FPS_CAP and self.apples_eaten % 5 == 0:
             game.speed = min(FPS_CAP, game.speed + 5)
 
-    def get_tongue_offset(self): #Взимане на позиция на изплезения език, когато змията умре
+    def get_tongue_offset(self) -> tuple[int, int]: #Взимане на позиция на изплезения език, когато змията умре
         if self.facing == "NORTH":
             return (0, -STEP)
         if self.facing == "SOUTH":
@@ -166,7 +166,7 @@ class Snake:
         else:
             return (0, 0)
 
-    def draw(self, apple, SURFACE): #Рисуване на змията на екрана
+    def draw(self, apple, SURFACE) -> None: #Рисуване на змията на екрана
 
         # Тяло
         for index, segment in enumerate(self.rect):
