@@ -1,8 +1,8 @@
 
 import pygame
-from snake_game.settings import WIDTH, HEIGHT, STEP, GRID_MAP, BORDERS_MAP, MAP_COLOR1, MAP_COLOR2, BORDER_COLOR1, BORDER_COLOR2
+from snake_game.settings import WIDTH, HEIGHT, STEP, GRID_MAP, BORDERS_MAP, FREE_TILES, MAP_COLOR1, MAP_COLOR2, BORDER_COLOR1, BORDER_COLOR2
 
-def grid_to_pixels(matrix_grid):
+def grid_to_pixels(matrix_grid): #От map подаден като grid към map като пиксели
     rows = len(matrix_grid)
     cols = len(matrix_grid[0])
 
@@ -24,15 +24,19 @@ def grid_to_pixels(matrix_grid):
 
 class Map:
     def __init__(self):
+        #Размери
         self.width = WIDTH
         self.height = HEIGHT
+        #Големина на квадратче от мапа
         self.step = STEP
-
+        #Самият мап
         self.matrix_grid = GRID_MAP
         self.matrix_pixels = grid_to_pixels(self.matrix_grid)
-
+        #Стени
         self.borders_grid= BORDERS_MAP
         self.borders_pixels = grid_to_pixels(self.borders_grid)
+
+        self.free_tiles = FREE_TILES
     
     def draw(self, SURFACE):
         rows = len(self.matrix_grid)

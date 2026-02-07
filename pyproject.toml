@@ -1,9 +1,11 @@
 [project]
 name = "snake"
 version = "0.1.0"
-description = "Add your description here"
+description = "Snake game"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "pygame",
+    "pyinstaller>=6.17.0",
+    "pytest"
 ]

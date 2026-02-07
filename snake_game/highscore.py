@@ -1,18 +1,47 @@
 import os
 
-HIGHSCORE_FILE = "snake_game/highscores.txt"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+HIGHSCORE_FILE = os.path.join(BASE_DIR, "highscores.txt")
 
-def load_highscore():
+MAX_SCORES = 10
+
+
+def load_highscores(): #Отваря файла и извлича записаните рекорди
+    scores = []
+
     if not os.path.exists(HIGHSCORE_FILE):
-        return ("---", 0)
+        return scores
 
     with open(HIGHSCORE_FILE, "r") as f:
-        name = f.readline().strip()
-        score = int(f.readline().strip())
-        return (name, score)
+        for line in f:
+            try:
+                name, score = line.strip().split(",")
+                scores.append((name, int(score)))
+            except ValueError:
+                continue  # пропускаме счупени редове
+
+    return scores
+
 
 def save_highscore(name, score):
-    best_name, best_score = load_highscore()
-    if score > best_score:
-        with open(HIGHSCORE_FILE, "w") as f:
-            f.write(f"{name}\n{score}")
+    scores = load_highscores()
+
+    #Добавяме новия резултат
+    scores.append((name, score))
+
+    #Сортираме
+    scores.sort(key=lambda x: x[1], reverse=True)
+
+    #Пазим само TOP 10
+    scores = scores[:MAX_SCORES]
+
+    #Запис
+    os.makedirs(os.path.dirname(HIGHSCORE_FILE), exist_ok=True)
+    with open(HIGHSCORE_FILE, "w") as f:
+        for name, score in scores:
+            f.write(f"{name},{score}\n")
+
+
+def get_best_score(): #Взима само най-добрият резултат
+    scores = load_highscores()
+    return scores[0] if scores else ("---", 0)

@@ -1,18 +1,18 @@
 import pygame
 from snake_game.settings import BACKGROUND_COLOR
-from snake_game.highscore import load_highscore
+from snake_game.highscore import load_highscores, get_best_score
 
-def start_menu(WIN):
+def start_menu(WIN, assets):    #Начално меню
     APP_WIDTH, APP_HEIGHT = WIN.get_size()
-    from main import FONT_DIR
-    font = pygame.font.Font(FONT_DIR, 72)
-    small = pygame.font.Font(FONT_DIR, 28)
+    font = pygame.font.Font(assets["FONT_DIR"], 72)
+    small = pygame.font.Font(assets["FONT_DIR"], 28)
 
     name = ""
     run = True
     clock = pygame.time.Clock()
 
-    best_name, best_score = load_highscore()
+    highscore_list = load_highscores()
+    best_name, best_score = get_best_score()
 
     while run:
         clock.tick(30)
